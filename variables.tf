@@ -49,7 +49,7 @@ variable "extra_tags" {
 
 variable "repository" {
   type        = string
-  default     = "https://github.com/terraform-az-modules/terraform-azurerm-relay"
+  default     = "https://github.com/terraform-az-modules/terraform-azurerm-azure-relay"
   description = "Terraform current module repo"
 
   validation {
@@ -138,6 +138,11 @@ Each entry:
 
 Prefer least-privilege rules (e.g. listen-only for on-prem listeners) over sharing RootManageSharedAccessKey.
 EOT
+
+  validation {
+    condition     = alltrue([for r in values(var.authorization_rules) : !r.manage || (r.listen && r.send)])
+    error_message = "manage = true requires listen = true and send = true."
+  }
 }
 
 ##-----------------------------------------------------------------------------
@@ -166,6 +171,15 @@ Each entry:
 - authorization_rules           – Optional map of SAS rules scoped to this hybrid connection
                                   (same shape as var.authorization_rules).
 EOT
+
+  validation {
+    condition = alltrue(flatten([
+      for hc in values(var.hybrid_connections) : [
+        for r in values(hc.authorization_rules) : !r.manage || (r.listen && r.send)
+      ]
+    ]))
+    error_message = "hybrid_connections[*].authorization_rules: manage = true requires listen = true and send = true."
+  }
 }
 
 ##-----------------------------------------------------------------------------
@@ -206,12 +220,6 @@ variable "private_dns_zone_ids" {
   description = "The ID of the private DNS zone (privatelink.servicebus.windows.net) to associate with the private endpoint."
 }
 
-variable "subnet_id" {
-  type        = string
-  default     = null
-  description = "Subnet ID for the private endpoint. Deprecated: prefer private_endpoint_subnet_id."
-}
-
 variable "private_endpoint_location" {
   type        = string
   default     = null
@@ -221,7 +229,7 @@ variable "private_endpoint_location" {
 variable "private_endpoint_subnet_id" {
   type        = string
   default     = null
-  description = "Subnet ID for the private endpoint. When null, uses var.subnet_id."
+  description = "Subnet ID for the private endpoint. Required when enable_private_endpoint is true."
 }
 
 ##-----------------------------------------------------------------------------

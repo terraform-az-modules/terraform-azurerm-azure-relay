@@ -15,7 +15,6 @@ module "resource_group" {
   environment = "dev"
   location    = "canadacentral"
   label_order = ["name", "environment", "location"]
-
 }
 
 ##-----------------------------------------------------------------------------
@@ -30,7 +29,6 @@ module "vnet" {
   resource_group_name = module.resource_group.resource_group_name
   location            = module.resource_group.resource_group_location
   address_spaces      = ["10.0.0.0/16"]
-
 }
 
 ##-----------------------------------------------------------------------------
@@ -65,7 +63,6 @@ module "log-analytics" {
   log_analytics_workspace_sku = "PerGB2018"
   resource_group_name         = module.resource_group.resource_group_name
   location                    = module.resource_group.resource_group_location
-
 }
 
 ##-----------------------------------------------------------------------------
@@ -86,7 +83,6 @@ module "private_dns_zone" {
       vnet_ids      = [module.vnet.vnet_id]
     }
   ]
-
 }
 
 ##-----------------------------------------------------------------------------
@@ -101,7 +97,7 @@ module "relay" {
   resource_group_name        = module.resource_group.resource_group_name
   enable_private_endpoint    = true
   private_dns_zone_ids       = module.private_dns_zone.private_dns_zone_ids.azure_relay
-  subnet_id                  = module.subnet.subnet_ids.subnet1
+  private_endpoint_subnet_id = module.subnet.subnet_ids.subnet1
   enable_diagnostic          = true
   log_analytics_workspace_id = module.log-analytics.workspace_id
   logs = [
@@ -143,5 +139,4 @@ module "relay" {
       principal_id         = data.azurerm_client_config.current_client_config.object_id
     }
   }
-
 }

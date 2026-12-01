@@ -12,7 +12,6 @@ module "resource_group" {
   environment = "dev"
   location    = "canadacentral"
   label_order = ["name", "environment", "location"]
-
 }
 
 ##-----------------------------------------------------------------------------
@@ -67,5 +66,4 @@ module "relay" {
 
   enable_private_endpoint = false
   enable_diagnostic       = false
-
 }
