@@ -23,8 +23,6 @@ module "relay" {
   environment         = "dev"
   location            = module.resource_group.resource_group_location
   resource_group_name = module.resource_group.resource_group_name
-
-  # Namespace-level SAS: send-only for cloud publishers
   authorization_rules = {
     sender = {
       listen = false
@@ -32,8 +30,6 @@ module "relay" {
       manage = false
     }
   }
-
-  # Hybrid connections with per-connection SAS rules
   hybrid_connections = {
     onprem-sql = {
       requires_client_authorization = true
@@ -63,7 +59,4 @@ module "relay" {
       }
     }
   }
-
-  enable_private_endpoint = false
-  enable_diagnostic       = false
 }

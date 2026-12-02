@@ -13,19 +13,15 @@ module "resource_group" {
   environment = "dev"
   location    = "canadacentral"
   label_order = ["name", "environment", "location"]
-
 }
 
 ##-----------------------------------------------------------------------------
 ## Azure Relay module call – minimal namespace
 ##-----------------------------------------------------------------------------
 module "relay" {
-  source                  = "../../"
-  name                    = "core"
-  environment             = "dev"
-  location                = module.resource_group.resource_group_location
-  resource_group_name     = module.resource_group.resource_group_name
-  enable_private_endpoint = false
-  enable_diagnostic       = false
-
+  source              = "../../"
+  name                = "core"
+  environment         = "dev"
+  location            = module.resource_group.resource_group_location
+  resource_group_name = module.resource_group.resource_group_name
 }

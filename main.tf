@@ -24,7 +24,6 @@ resource "azurerm_relay_namespace" "main" {
   resource_group_name = var.resource_group_name
   sku_name            = var.sku_name
   tags                = module.labels.tags
-
   dynamic "timeouts" {
     for_each = var.timeouts != null ? [var.timeouts] : []
     content {
@@ -59,24 +58,10 @@ resource "azurerm_private_endpoint" "pep" {
   resource_group_name = var.resource_group_name
   subnet_id           = var.private_endpoint_subnet_id
   tags                = module.labels.tags
-
-  lifecycle {
-    precondition {
-      condition     = var.private_endpoint_subnet_id != null && trimspace(var.private_endpoint_subnet_id) != ""
-      error_message = "private_endpoint_subnet_id must be set when enable_private_endpoint is true."
-    }
-
-    precondition {
-      condition     = var.private_dns_zone_ids != null && trimspace(var.private_dns_zone_ids) != ""
-      error_message = "private_dns_zone_ids must be set when enable_private_endpoint is true."
-    }
-  }
-
   private_dns_zone_group {
     name                 = var.resource_position_prefix ? format("dns-zone-group-%s", azurerm_relay_namespace.main[0].name) : format("%s-dns-zone-group", azurerm_relay_namespace.main[0].name)
     private_dns_zone_ids = [var.private_dns_zone_ids]
   }
-
   private_service_connection {
     name                           = var.resource_position_prefix ? format("psc-%s", azurerm_relay_namespace.main[0].name) : format("%s-psc", azurerm_relay_namespace.main[0].name)
     is_manual_connection           = false
@@ -94,7 +79,6 @@ resource "azurerm_monitor_diagnostic_setting" "diag" {
   target_resource_id         = azurerm_relay_namespace.main[0].id
   storage_account_id         = var.storage_account_id
   log_analytics_workspace_id = var.log_analytics_workspace_id
-
   lifecycle {
     precondition {
       condition = anytrue([
@@ -104,7 +88,6 @@ resource "azurerm_monitor_diagnostic_setting" "diag" {
       error_message = "Set log_analytics_workspace_id or storage_account_id when enable_diagnostic is true."
     }
   }
-
   dynamic "enabled_log" {
     for_each = var.logs
     content {
@@ -112,7 +95,6 @@ resource "azurerm_monitor_diagnostic_setting" "diag" {
       category       = lookup(enabled_log.value, "category", null)
     }
   }
-
   dynamic "enabled_metric" {
     for_each = var.metric_enabled ? ["AllMetrics"] : []
     content {

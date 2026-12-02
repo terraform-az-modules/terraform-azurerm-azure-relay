@@ -48,7 +48,6 @@ module "subnet" {
       subnet_prefixes = ["10.0.1.0/24"]
     }
   ]
-
 }
 
 ##-----------------------------------------------------------------------------
@@ -105,7 +104,6 @@ module "relay" {
       category_group = "allLogs"
     }
   ]
-
   authorization_rules = {
     sender = {
       listen = false
@@ -113,7 +111,6 @@ module "relay" {
       manage = false
     }
   }
-
   hybrid_connections = {
     onprem-sql = {
       requires_client_authorization = true
@@ -132,7 +129,6 @@ module "relay" {
       }
     }
   }
-
   role_assignments = {
     current_user_owner = {
       role_definition_name = "Azure Relay Owner"
