@@ -102,7 +102,7 @@ This table contains both Prerequisites and Providers:
 | Description | Name | Version |
 |-------------|------|---------|
 | Prerequisite | Terraform | >= 1.10.0 |
-| Provider | azurerm | >= 4.0 |
+| Provider | azurerm | >= 4.31.0 |
 
 ---
 

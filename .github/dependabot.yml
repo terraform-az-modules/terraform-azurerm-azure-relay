@@ -28,7 +28,7 @@ updates:
     reviewers:
       - "approvers"
       - "Crew"      
-    # Allow up to 3 open pull requests for pip dependencies
+    # Allow up to 3 open pull requests for Terraform module updates
     open-pull-requests-limit: 3
 
   - package-ecosystem: "terraform" # See documentation for possible values
@@ -42,5 +42,33 @@ updates:
     reviewers:
       - "approvers"
       - "Crew"
-    # Allow up to 3 open pull requests for pip dependencies
+    # Allow up to 3 open pull requests for Terraform module updates
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "terraform" # See documentation for possible values
+    directory: "/examples/basic" # Location of package manifests
+    schedule:
+      interval: "daily"
+    # Add assignees
+    assignees:
+      - "clouddrove-ci"
+    # Add reviewer
+    reviewers:
+      - "approvers"
+      - "Crew"
+    # Allow up to 3 open pull requests for Terraform module updates
+    open-pull-requests-limit: 3
+
+  - package-ecosystem: "terraform" # See documentation for possible values
+    directory: "/examples/hybrid-connection" # Location of package manifests
+    schedule:
+      interval: "daily"
+    # Add assignees
+    assignees:
+      - "clouddrove-ci"
+    # Add reviewer
+    reviewers:
+      - "approvers"
+      - "Crew"
+    # Allow up to 3 open pull requests for Terraform module updates
     open-pull-requests-limit: 3
