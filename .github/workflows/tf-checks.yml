@@ -4,6 +4,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
 # Update 'Job name' and 'working_directory' as needed based on the module structure.
   complete-example:
