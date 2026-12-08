@@ -29,7 +29,7 @@ prerequisites:
 providers:
   - name: azurerm
     url: https://registry.terraform.io/providers/hashicorp/azurerm/latest
-    version: ">= 4.0"
+    version: ">= 4.31.0"
 
 description: |-
   Terraform module to create and manage Azure Relay on Azure. It creates a Relay namespace, hybrid connections (with client authorization required by default), namespace- and entity-level shared access policies, Entra ID role assignments scoped to the namespace or a single hybrid connection, an optional private endpoint, and optional diagnostic settings.
